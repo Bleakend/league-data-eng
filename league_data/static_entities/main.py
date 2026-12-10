@@ -1,13 +1,9 @@
 import requests
 import json
 import logging
-import sys
-from pathlib import Path
+from league_data import logging_config
 
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-import logging_config  # noqa: E402
-
-STATIC_CDN_PATH = r"static-entitites\static-cdn.json"
+STATIC_CDN_PATH = r"league_data\static_entities\static-cdn.json"
 logger = logging.getLogger(__name__)
 
 
