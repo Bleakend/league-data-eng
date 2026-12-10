@@ -1,0 +1,7 @@
+{
+    "version_endpoint": "https://ddragon.leagueoflegends.com/api/versions.json",
+    "champions_endpoint": "https://ddragon.leagueoflegends.com/cdn/<version>/data/en_US/champion.json",
+    "items_endpoint": "https://ddragon.leagueoflegends.com/cdn/<version>/data/en_US/item.json",
+    "runes_endpoint": "https://ddragon.leagueoflegends.com/cdn/<version>/data/en_US/runesReforged.json",
+    "summoners_spells_endpoint": "https://ddragon.leagueoflegends.com/cdn/<version>/data/en_US/summoner.json"
+}
