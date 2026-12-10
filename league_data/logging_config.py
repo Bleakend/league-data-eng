@@ -2,7 +2,7 @@ import logging
 from pathlib import Path
 from logging.handlers import RotatingFileHandler
 
-ROOT_PATH = Path(__file__).resolve().parents[0]
+ROOT_PATH = Path(__file__).resolve().parents[1]
 
 
 def setup_logging(log_file, level=logging.INFO):
