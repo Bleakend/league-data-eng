@@ -5,7 +5,8 @@ from league_data.core import logging_config
 from league_data.core.settings import load_env
 from league_data.db.connection import get_connection, close_connection
 from league_data.db.repositories.champions import insert_raw_champions
-from league_data.extract.ddragon import read_endpoints, get_version, get_champions
+from league_data.db.repositories.items import insert_raw_items
+from league_data.extract.ddragon import read_endpoints, get_version, get_champions, get_items
 
 logger = logging.getLogger(__name__)
 
@@ -24,10 +25,16 @@ def run() -> int:
     if not champions:
         return 1
 
+    items = get_items(version, endpoints.get("items_endpoint"))
+    if not items:
+        return 1
+
     connection = get_connection()
     try:
         inserted = insert_raw_champions(connection, champions, version)
         logger.info(f"DB: inserted {inserted} champions into raw_champion")
+        inserted = insert_raw_items(connection, items, version)
+        logger.info(f"DB: inserted {inserted} items into raw_item")
     finally:
         close_connection(connection)
     return 0

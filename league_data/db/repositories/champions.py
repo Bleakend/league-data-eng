@@ -9,8 +9,8 @@ def insert_raw_champions(connection: pyodbc.Connection, data: list[Champion], ve
     rows = [tuple(vars(item).values()) + (now,) for item in data]
     placeholders = ", ".join("?" for _ in rows[0])
     delete_sql_query = (
-        f"DELTE FROM [static_entities].[raw_champion] "
-        f"WHERE version = {version}"
+        f"DELETE FROM [static_entities].[raw_champion] "
+        f"WHERE version = '{version}'"
     )
     sql_query = (
         f"INSERT INTO [static_entities].[raw_champion] "

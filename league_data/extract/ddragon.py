@@ -4,6 +4,7 @@ import requests
 
 from league_data.core.settings import CONFIG_PATH
 from league_data.models.champion import Champion
+from league_data.models.item import Item
 
 STATIC_CDN_PATH = CONFIG_PATH / "static_cdn.json"
 logger = logging.getLogger(__name__)
@@ -105,3 +106,57 @@ def get_champions(version: str, champions_endpoint: str) -> list[Champion] | Non
 
     logger.info(f"GET: Champions Data Extracted, {len(champion_list)} champions.")
     return champion_list
+
+
+def get_items(version: str, items_endpoint: str) -> list[Item] | None:
+    url = items_endpoint.replace("<version>", version)
+    items_list: list[Champion] = []
+
+    response = requests.get(url, timeout=30)
+    if response.status_code != 200:
+        logger.error(f"GET: Items Endpoint failed, status code: {response.status_code}")
+        return None
+    logger.info(f"GET: Items Endpoint passed, status code: {response.status_code}")
+
+    items_data = response.json().get("data")
+    if not items_data:
+        logger.error("GET: Items, field 'data' was not found")
+        return None
+    for item_key, item in items_data.items():
+        image = item.get("image", {})
+        gold = item.get("gold", {})
+
+        items_list.append(Item(
+            item_key=int(item_key),
+            item_name=item.get("name"),
+            item_description=item.get("description"),
+            item_plaintext=item.get("plaintext"),
+            item_colloq=item.get("colloq"),
+            item_depth=item.get("depth"),
+            item_in_store=item.get("inStore"),
+            item_required_champion=item.get("requiredChampion"),
+
+            item_image_full=image.get("full"),
+            item_image_sprite=image.get("sprite"),
+            item_image_group=image.get("group"),
+            item_image_x=image.get("x"),
+            item_image_y=image.get("y"),
+            item_image_w=image.get("w"),
+            item_image_h=image.get("h"),
+
+            item_gold_base=gold.get("base"),
+            item_gold_total=gold.get("total"),
+            item_gold_sell=gold.get("sell"),
+            item_gold_purchasable=gold.get("purchasable"),
+
+            item_tags=",".join(item.get("tags", [])),
+            item_from=",".join(item.get("from", [])),
+            item_into=",".join(item.get("into", [])),
+            item_maps=json.dumps(item.get("maps", {})),
+            item_stats=json.dumps(item.get("stats", {})),
+
+            version=version,
+            source_url=url,
+        ))
+    logger.info(f"GET: Items Data Extracted, {len(items_list)} champions.")
+    return items_list
