@@ -2,4 +2,6 @@
 .venv/
 __pycache__/
 *.pyc
-.log
+logs/
+*.log
+__azurite_db_*__.json

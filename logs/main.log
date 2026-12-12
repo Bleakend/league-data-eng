@@ -1,6 +1,0 @@
-2026-12-10 12:23:54 - main.py - INFO - version_endpoint: https://ddragon.leagueoflegends.com/api/versions.json fetched correctly
-2026-12-10 12:23:54 - main.py - INFO - champions_endpoint: https://ddragon.leagueoflegends.com/cdn/<version>/data/en_US/champion.json fetched correctly
-2026-12-10 12:23:54 - main.py - INFO - items_endpoint: https://ddragon.leagueoflegends.com/cdn/<version>/data/en_US/item.json fetched correctly
-2026-12-10 12:23:54 - main.py - INFO - runes_endpoint: https://ddragon.leagueoflegends.com/cdn/<version>/data/en_US/runesReforged.json fetched correctly
-2026-12-10 12:23:54 - main.py - INFO - summoners_spells_endpoint: https://ddragon.leagueoflegends.com/cdn/<version>/data/en_US/summoner.json fetched correctly
-2026-12-10 12:23:55 - main.py - INFO - GET:version passed, status code: 200, version: 16.24.1
